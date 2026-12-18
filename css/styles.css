@@ -1,0 +1,502 @@
+/* ===== Thème piano pastel ===== */
+:root{
+    --fond:#fdf3f6;
+    --fond2:#efe8fb;
+    --texte:#4a4458;
+    --violet:#6a4c93;
+    --lavande:#e6defa;
+    --lavande-fonce:#b9a7e6;
+    --rose:#f9cfd9;
+    --rose-fonce:#e8a5b8;
+    --bleu:#d4e8f8;
+    --menthe:#bfe8d3;
+    --blanc:#fffdfb;
+}
+
+/* ===== Fond avec des fleurs ===== */
+body{
+    background-color:var(--fond);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='%23f9cfd9'%3E%3Ccircle cx='50' cy='39' r='9'/%3E%3Ccircle cx='60.5' cy='46.6' r='9'/%3E%3Ccircle cx='56.5' cy='59' r='9'/%3E%3Ccircle cx='43.5' cy='59' r='9'/%3E%3Ccircle cx='39.5' cy='46.6' r='9'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='5.5' fill='%23ffe9a8'/%3E%3Cg fill='%23d9ccf5'%3E%3Ccircle cx='150' cy='109' r='8'/%3E%3Ccircle cx='159.5' cy='115.9' r='8'/%3E%3Ccircle cx='155.9' cy='127.1' r='8'/%3E%3Ccircle cx='144.1' cy='127.1' r='8'/%3E%3Ccircle cx='140.5' cy='115.9' r='8'/%3E%3C/g%3E%3Ccircle cx='150' cy='119' r='5' fill='%23ffe9a8'/%3E%3Cg fill='%23bfe8d3'%3E%3Ccircle cx='60' cy='163' r='6'/%3E%3Ccircle cx='67' cy='168' r='6'/%3E%3Ccircle cx='64.3' cy='176.2' r='6'/%3E%3Ccircle cx='55.7' cy='176.2' r='6'/%3E%3Ccircle cx='53' cy='168' r='6'/%3E%3C/g%3E%3Ccircle cx='60' cy='170' r='3.5' fill='%23ffe9a8'/%3E%3Ccircle cx='165' cy='30' r='4' fill='%23d4e8f8'/%3E%3Ccircle cx='110' cy='60' r='3' fill='%23f9cfd9'/%3E%3Ccircle cx='20' cy='120' r='3' fill='%23d9ccf5'/%3E%3C/svg%3E"),
+        linear-gradient(160deg, var(--fond) 0%, var(--fond2) 55%, var(--bleu) 100%);
+    background-attachment:scroll, fixed;
+    color:var(--texte);
+    max-width:1000px;
+    margin:0 auto;
+    padding:0 20px 40px;
+    font-family:Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    line-height:1.7;
+}
+
+p, li{ color:var(--texte); }
+a{ color:var(--violet); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:3px solid var(--violet);
+    outline-offset:3px;
+}
+
+/* ===== Titre ===== */
+header{ padding-top:30px; }
+
+h1{
+    color:var(--violet);
+    font-size:clamp(2.2rem, 7vw, 3.6rem);
+    font-style:italic;
+    font-weight:normal;
+    letter-spacing:1px;
+    margin:0 0 5px;
+    text-shadow:2px 2px 0 var(--rose);
+}
+
+/* ===== Menu en touches de piano ===== */
+nav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:20px 0 18px;
+}
+nav a{
+    padding:12px 22px 16px;
+    background:var(--blanc);
+    color:var(--violet);
+    font-weight:bold;
+    text-decoration:none;
+    border:1px solid var(--lavande-fonce);
+    border-radius:0 0 10px 10px;
+    box-shadow:0 6px 0 var(--lavande), 0 9px 12px rgba(106,76,147,.2);
+    transition:transform .1s, box-shadow .1s;
+}
+nav a:hover{ background:var(--lavande); }
+nav a.actif{
+    background:var(--rose);
+    color:#4a2f45;
+    transform:translateY(4px);
+    box-shadow:0 2px 0 var(--rose-fonce), 0 3px 6px rgba(106,76,147,.2);
+}
+
+/* ===== Le piano interactif ===== */
+.clavier-zone{
+    margin:6px 0 10px;
+    overflow-x:auto;
+}
+.clavier{
+    position:relative;
+    display:flex;
+    height:190px;
+    min-width:560px;
+    border-top:10px solid var(--rose-fonce);
+    border-radius:6px 6px 12px 12px;
+    background:var(--lavande);
+    box-shadow:0 8px 20px rgba(106,76,147,.25);
+    user-select:none;
+    -webkit-user-select:none;
+    touch-action:manipulation;
+}
+.touche{
+    font:inherit;
+    cursor:pointer;
+    padding:0;
+    border:none;
+}
+.touche:focus-visible{ outline:3px solid var(--violet); outline-offset:-3px; }
+
+.touche.blanche{
+    flex:1;
+    height:100%;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding-bottom:8px;
+    color:#8c7aa8;
+    font-size:.75rem;
+    background:linear-gradient(#fffdfb, #f3ebf7);
+    border:1px solid var(--lavande-fonce);
+    border-top:none;
+    border-radius:0 0 8px 8px;
+    box-shadow:inset 0 -6px 0 #e4d9f1;
+}
+.touche.noire{
+    position:absolute;
+    top:0;
+    width:4.2%;
+    height:60%;
+    z-index:2;
+    background:linear-gradient(#8a76ad, #6a4c93);
+    border-radius:0 0 6px 6px;
+    box-shadow:0 4px 6px rgba(74,68,88,.4);
+}
+.touche.blanche.enfoncee{
+    background:var(--rose);
+    box-shadow:inset 0 -2px 0 var(--rose-fonce);
+}
+.touche.noire.enfoncee{
+    background:var(--lavande-fonce);
+    height:57%;
+}
+
+.astuce{
+    font-size:.9rem;
+    font-style:italic;
+    margin:12px 0 0;
+}
+
+/* ===== Photo du piano + phrase ===== */
+.piano-photo{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:28px;
+    margin:28px 0;
+}
+.piano-photo img.grande{ width:420px; }
+.legende-piano{
+    flex:1 1 230px;
+    margin:0;
+    padding:20px 24px;
+    background:var(--blanc);
+    border-left:8px solid var(--rose-fonce);
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(106,76,147,.18);
+    font-size:1.25rem;
+    font-style:italic;
+    color:var(--violet);
+}
+
+/* ===== Une seule page visible à la fois (géré par script.js) ===== */
+.page{ display:none; }
+.page.visible{ display:block; }
+
+/* ===== Introduction de l'accueil ===== */
+.accueil-hero{
+    position:relative;
+    overflow:hidden;
+    margin:10px 0 0;
+    padding:30px 34px 26px;
+    background:linear-gradient(135deg, var(--rose) 0%, var(--lavande) 60%, var(--bleu) 100%);
+    border:2px solid var(--blanc);
+    border-radius:22px;
+    box-shadow:0 10px 28px rgba(106,76,147,.22);
+}
+.accueil-hero::after{
+    content:"♪";
+    position:absolute;
+    right:22px;
+    top:-18px;
+    font-size:9rem;
+    line-height:1;
+    color:rgba(255,255,255,.55);
+    pointer-events:none;
+}
+.accueil-hero p{ position:relative; z-index:1; }
+
+.intro{
+    margin:0 0 14px;
+    font-size:clamp(1.3rem, 3.6vw, 1.7rem);
+    line-height:1.45;
+    color:var(--violet);
+}
+.prenom{
+    font-size:1.25em;
+    font-style:italic;
+    font-weight:normal;
+    padding:0 6px;
+    background:linear-gradient(transparent 58%, rgba(255,255,255,.85) 58%);
+}
+.programme{
+    margin:0 0 20px;
+    padding-left:16px;
+    border-left:4px solid var(--rose-fonce);
+    font-size:1.1rem;
+    font-style:italic;
+}
+.pastilles{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:0;
+}
+.pastilles a{
+    padding:7px 18px;
+    background:var(--blanc);
+    color:var(--violet);
+    font-weight:bold;
+    text-decoration:none;
+    border-radius:999px;
+    box-shadow:0 3px 0 var(--lavande-fonce);
+}
+.pastilles a:hover{ background:var(--rose); }
+.pastilles a:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--lavande-fonce); }
+
+/* ===== Titres de section ===== */
+h2{
+    margin-top:55px;
+    padding:12px 22px;
+    background:var(--lavande);
+    color:var(--violet);
+    font-weight:normal;
+    font-size:1.7rem;
+    border:2px solid var(--lavande-fonce);
+    border-left:12px solid var(--rose-fonce);
+    border-radius:4px 14px 14px 4px;
+}
+h3{
+    color:var(--violet);
+    font-size:1.35rem;
+    margin-bottom:0;
+}
+
+/* ===== Fiches ===== */
+.fiche{
+    background:var(--blanc);
+    border-radius:12px;
+    padding:5px 25px 20px;
+    margin:22px 0;
+    border-left:8px solid var(--menthe);
+    box-shadow:0 6px 18px rgba(106,76,147,.15);
+}
+
+/* ===== Images ===== */
+img{
+    width:300px;
+    max-width:100%;
+    border:12px solid #fff;
+    border-radius:4px;
+    box-shadow:0 0 0 2px var(--lavande-fonce), 0 10px 25px rgba(106,76,147,.3);
+}
+img.grande{ width:500px; }
+
+.miniature{
+    display:block;
+    width:100%;
+    max-width:480px;
+    border:6px solid #fff;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(106,76,147,.25);
+    margin:12px 0;
+}
+
+/* ===== Photos des villes ===== */
+.ville-photo{
+    display:block;
+    width:100%;
+    max-width:420px;
+    border:6px solid #fff;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(106,76,147,.25);
+    margin:14px 0 4px;
+}
+
+/* ===== Boutons ===== */
+.bouton, form button{
+    display:inline-block;
+    padding:10px 22px;
+    background:var(--rose);
+    color:#4a2f45;
+    font:inherit;
+    font-weight:bold;
+    text-decoration:none;
+    border:none;
+    border-radius:0 0 10px 10px;
+    box-shadow:0 5px 0 var(--rose-fonce);
+    cursor:pointer;
+    transition:transform .1s, box-shadow .1s;
+}
+.bouton:hover, form button:hover{ background:#fbdde5; }
+.bouton:active, form button:active{
+    transform:translateY(4px);
+    box-shadow:0 1px 0 var(--rose-fonce);
+}
+
+/* ===== Formulaire ===== */
+form{ display:grid; gap:14px; max-width:520px; }
+label{ font-weight:bold; color:var(--violet); }
+input, textarea{
+    padding:12px;
+    background:#fff;
+    color:var(--texte);
+    border:2px solid var(--lavande-fonce);
+    border-radius:8px;
+    font:inherit;
+}
+
+/* ===== Pied de page ===== */
+footer{
+    margin-top:60px;
+    padding-top:18px;
+    border-top:2px solid var(--lavande-fonce);
+    text-align:center;
+    font-style:italic;
+}
+footer p{ color:#6b6280; }
+
+@media (max-width:600px){
+    nav a{ padding:10px 14px 14px; font-size:.9rem; }
+    img.grande{ width:100%; }
+    .piano-photo img.grande{ width:100%; }
+}
+
+@media (prefers-reduced-motion:reduce){
+    nav a, .bouton, form button{ transition:none; }
+}
+
+
+/* ===== CHATBOT LILI ===== */
+
+#chatbot {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    font-family: Georgia, serif;
+}
+
+#chat-toggle {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: linear-gradient(135deg, #f9cfd9, #e6defa);
+    color: #6a4c93;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(106,76,147,.3);
+}
+
+#chat-window {
+    position: absolute;
+    right: 0;
+    bottom: 80px;
+    width: 340px;
+    max-width: calc(100vw - 30px);
+    height: 480px;
+    background: #fdf3f6;
+    border: 2px solid #b9a7e6;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(106,76,147,.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#chat-window.chat-hidden {
+    display: none;
+}
+
+.chat-header {
+    background: linear-gradient(120deg, #f9cfd9, #e6defa);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #6a4c93;
+}
+
+.chat-header strong {
+    display: block;
+    font-size: 1.3rem;
+}
+
+.chat-header small {
+    display: block;
+    font-size: .75rem;
+}
+
+#chat-close {
+    border: none;
+    background: transparent;
+    color: #6a4c93;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+#chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bot-message,
+.user-message {
+    padding: 11px 13px;
+    border-radius: 14px;
+    max-width: 85%;
+    font-size: .9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: white;
+    color: #4a4458;
+    align-self: flex-start;
+    border: 1px solid #e6defa;
+}
+
+.user-message {
+    background: #e6defa;
+    color: #4a4458;
+    align-self: flex-end;
+}
+
+.chat-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+}
+
+.chat-suggestions button {
+    background: white;
+    border: 1px solid #b9a7e6;
+    color: #6a4c93;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font: inherit;
+    font-size: .75rem;
+    cursor: pointer;
+}
+
+.chat-suggestions button:hover {
+    background: #e6defa;
+}
+
+#chat-form {
+    display: flex;
+    flex-direction: row;
+    gap: 7px;
+    padding: 12px;
+    border-top: 1px solid #e6defa;
+}
+
+#chat-form input {
+    min-width: 0;
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #b9a7e6;
+    border-radius: 20px;
+    font: inherit;
+}
+
+#chat-form button {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: #e8a5b8;
+    color: #4a2f45;
+    box-shadow: none;
+}
+
+@media (max-width: 400px) {
+    #chatbot {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    #chat-window {
+        width: calc(100vw - 24px);
+    }
+}
